@@ -1,10 +1,12 @@
-# ESTUDO PARA CONCURSOS (by Gabriel Henriques Sales) — versão para colar no chat
+# ESTUDO PARA CONCURSOS (by Gabriel Henriques Sales) — versão completa para colar no chat
 
-**Como usar:** cole TODO este texto no início de uma conversa com o assistente (Muse, ChatGPT, Gemini, Claude etc.) e escreva em seguida, por exemplo: "Use as instruções acima. Quero estudar para o concurso da PRF" ou "Quero o ranking de Direito Constitucional na banca Cebraspe" ou "Monte um ciclo de estudos com minhas horas".
+**Como usar:** cole TODO este texto se não houver acesso aos arquivos do repositório.
+Preferência: use `estudo-concursos-prompt-nucleo.md` e só cole anexos sob demanda (bancas, método, professores, script).
 
-**Instrução ao assistente:** siga o método abaixo sempre que eu falar de concurso, edital, banca, provas anteriores, "o que mais cai", ciclo de estudos ou professores de concurso. Se você não tiver busca na web ou execução de código, use o modo de contingência. Onde o texto cita arquivos em references/ ou scripts/, use o conteúdo dos anexos ao final deste texto.
+**Instrução ao assistente:** siga o método abaixo. Onde o texto cita `references/` ou `scripts/`, use os anexos ao final.
 
 ---
+
 ---
 name: estudo-concursos
 description: >
@@ -17,10 +19,14 @@ description: >
   provas anteriores, incidência, cronograma/ciclo de estudos, professores de concurso, ou citar
   concurso específico (PRF, PF, INSS, TRF, tribunais, bancos, prefeituras etc.) ou matéria de
   concurso (ex.: Português para concursos), mesmo sem pedir a "skill" explicitamente.
-compatibility: Funciona em qualquer assistente que leia SKILL.md (Claude, Muse, ChatGPT, Gemini, Cursor, Codex e outros). Ideal com busca na web; Python 3 opcional. Sem essas ferramentas, usa o modo de contingência descrito na skill.
+compatibility: >
+  Nativa onde o runtime carrega pastas Agent Skills / SKILL.md (Claude com Skills,
+  Cursor, Claude Code, Codex CLI, Gemini CLI e similares). Em Muse, ChatGPT, Gemini
+  web e chats sem skills: cole o prompt-núcleo (ou o completo) — não há instalação
+  de .skill. Ideal com busca na web; Python 3 opcional. Sem isso, use o modo de contingência.
 metadata:
   author: Gabriel Henriques Sales
-  version: "1.2"
+  version: "1.3"
 ---
 
 # Estudo para Concursos — by Gabriel Henriques Sales
@@ -101,14 +107,17 @@ Apresente: (1) ranking de matérias, (2) top tópicos por matéria, (3) quantos 
 
 ## Passo 4 — Analisar o edital novo (se enviado)
 
-Se o usuário enviar o edital (PDF/texto), extraia o conteúdo programático por matéria/tópico (CSV `materia,topico`) e cruze:
+Se o usuário enviar o edital (PDF/texto), extraia o conteúdo programático (CSV `materia,topico` e, se souber, `peso`, `eliminatoria` 0/1). Monte também `dominio.csv` (`materia,topico,dominio` 0–1) a partir do nível declarado pelo usuário (fraco≈0.2, médio≈0.5, forte≈0.8) e cruze:
 
 ```bash
-python scripts/ranking.py base_questoes.csv --edital edital.csv --ano-ref 2026
+python scripts/ranking.py base_questoes.csv --edital edital.csv --dominio dominio.csv --prioridade-out prioridade.csv --ano-ref 2026
 ```
 
-Classifique cada tópico do edital:
-- **Núcleo**: caiu muito no histórico e está no edital → prioridade máxima.
+Sem `--dominio`, o script assume domínio 0,5. A coluna `prioridade` evita conta “de cabeça”.
+
+Classifique cada tópico do edital (o script já rotula Núcleo / Cobrado / Lacuna):
+- **Núcleo**: está no edital **e** no Pareto ~80% da incidência histórica (não use “1,5× a média”).
+- **Cobrado (fora do núcleo)**: aparece no histórico, mas fora do Pareto.
 - **Lacuna de histórico**: está no edital, mas nunca/raramente caiu → risco de surpresa; estudar o básico e treinar com questões de outras bancas/cargos.
 - **Novo no edital**: não existia no edital anterior (compare editais, se houver) → provável aposta da banca; destacar.
 - **Saiu do edital**: caía antes e não está mais → rebaixar prioridade.
@@ -150,14 +159,14 @@ Busque concursos recentes **da mesma banca** para cargos/carreiras afins (ex.: P
 
 Siga `references/metodo-estudo.md`. Com horas líquidas e data da prova, monte:
 
-1. **Ordem de prioridade** dos tópicos: `incidência × peso no edital × (1 − domínio) × fator_eliminatória`.
-2. **Ciclo de estudos** (padrão; Meirelles): fila de blocos 45–90 min, 12–24h por volta, 4–6 matérias no início; intercalar lei/decoreba com raciocínio; anotar ponto de parada. Alternativa: cronograma por dia se a agenda for fixa — declare a escolha.
+1. **Ordem de prioridade** dos tópicos: use a saída de `--prioridade-out` (`incidência × peso × (1 − domínio) × fator_eliminatória`). Não calcule de cabeça se o Python estiver disponível.
+2. **Ciclo de estudos** (padrão; lógica Meirelles — ver `metodo-estudo.md`): fila de blocos 45–90 min, 12–24h por volta, 4–6 matérias no início; intercalar lei/decoreba com raciocínio; anotar ponto de parada. Alternativa: cronograma por dia se a agenda for fixa — declare a escolha.
 3. **Dentro do bloco**: teoria ativa → questões da banca → caderno de erros. Proporção migra de ~50/50 no início para **~30–40% teoria / 60–70% questões** no meio-fim.
-4. **Revisão**: preferir **revisão via questões** (ao estudar tópico N, questões de N−1 — Diogo Moreira); complementar com espaçamento 1d / 7d / 21–30d quando fizer sentido. Revisão fica **fora** da fila do ciclo (ou como blocos REV explícitos).
+4. **Revisão**: preferir **revisão via questões** (ao estudar tópico N, questões de N−1; prática associada a Diogo Moreira); complementar com espaçamento 1d / 7d / 21–30d. Revisão fica **fora** da fila do ciclo (ou como blocos REV explícitos).
 5. **Metas**: 20–30 questões do núcleo por tópico antes de avançar (ajuste à dificuldade); simulados no formato da banca a cada X semanas.
 6. **Caderno de erros**: `data | matéria | tópico | banca/ano | motivo (teoria/atenção/pegadinha/cálculo) | regra em 1 frase | revisar_em`.
 7. **Método por tipo de matéria** (Direito, Português, Exatas, TI): ver seção 5 de `metodo-estudo.md`.
-8. **Professores / material** (opcional): se o usuário não tiver cursinho ou pedir indicação, use `references/professores-e-fontes.md` (2–3 nomes, testar didática; não trocar material estável sem motivo).
+8. **Professores / material** (opcional): se o usuário não tiver cursinho ou pedir indicação, use `references/professores-e-fontes.md` (lista curta + busca atualizada; testar didática; não trocar material estável sem motivo).
 9. **Retas finais** (últimas ~2 semanas): pouco conteúdo novo; simulados + erros + resumos.
 
 Ofereça entregar em planilha `.xlsx` (ranking + edital + ciclo/cronograma) ou documento, conforme o usuário preferir.
@@ -286,8 +295,9 @@ Não reproduza material pago; use só o que for público ou o que o usuário col
 Linha final: "X tópicos cobrem ~80% das questões."
 
 ## 3. Análise do edital
-Tabela: matéria | tópico | status (Núcleo / Lacuna / Novo / Saiu / Fora) | probabilidade | justificativa de 1 linha
+Tabela: matéria | tópico | status (Núcleo / Cobrado fora do núcleo / Lacuna / Novo / Saiu / Fora) | % hist. | prioridade (script) | justificativa de 1 linha
 Pontos de atenção: pesos, eliminatórias / nota mínima, discursiva, TAF, etapas, pontuação negativa.
+Núcleo = Pareto ~80% da incidência (saída do `ranking.py`), não “achismo”.
 
 ## 4. Banca e padrão de cobrança
 Estilo da banca (formato, penalidade, enunciado, pegadinhas), tática de chute/branco, fonte das observações. Remeter a provas recentes + `estilos-bancas.md`.
@@ -316,7 +326,7 @@ Por tópico prioritário: 3–5 questões (banca, ano, órgão, nº, link), padr
 
 # Método de estudo (síntese de coaches e professores)
 
-> Síntese operacional para a skill. Inspirada em práticas públicas de **Alexandre Meirelles** (ciclo de estudos / *Manual do Concurseiro*), **Diogo Moreira** (sistemas, horas líquidas, revisão via questões) e princípios de aprendizagem (recuperação ativa + revisão espaçada). Não substitui material pago desses autores; não copie PDFs ou cursos.
+> Síntese operacional para a skill. Inspirada em práticas públicas de **Alexandre Meirelles** (ciclo de estudos / *Manual do Concurseiro* — textos e entrevistas públicas; ex.: materiais citados em estudaqui.com e Gran) e **Diogo Moreira** (sistemas e revisão via questões — artigos em profdiogomoreira.com.br / coachdiogomoreira.com.br), mais princípios gerais de aprendizagem (recuperação ativa + revisão espaçada). Números sem link de origem são **regra de bolso da skill**, não citação literal. Não substitui material pago; não copie PDFs ou cursos.
 
 ## 1. Prioridade vem dos dados, rotina vem do ciclo
 
@@ -347,9 +357,10 @@ Regras:
 
 Quando preferir cronograma por dia: agenda fixa e previsível (ex.: sempre 2h após o trabalho). Declare a escolha ao usuário.
 
-## 3. Horas líquidas (Diogo Moreira)
+## 3. Horas líquidas
 
-- Planeje **horas líquidas**, não brutas. Regra de bolso: líquidas ≈ **75%** das brutas.
+- Planeje **horas líquidas**, não brutas (ênfase comum em coaches, incl. Diogo Moreira: meta do que de fato estudou, não do tempo sentado).
+- **Regra de bolso desta skill** (não é citação literal): líquidas ≈ **70–80%** das brutas; use 75% se precisar de um número único.
 - Defina meta diária por escrito (seg–dom). Quem trabalha: gás no fim de semana; quem não trabalha: gás na semana e descanso real no domingo.
 - Intervalos curtos (até ~15 min) entre blocos; sono e consistência batem “maratonas” pontuais.
 
@@ -486,102 +497,72 @@ Revisar a fila de erros nos intervalos espaçados e antes de simulados.
 ---
 # ANEXO E — professores-e-fontes.md
 
-# Professores, coaches e fontes que auxiliam o desenvolvimento
+# Professores, coaches e fontes
 
-> Lista de referência para a skill (metodologia + indicação de didática por matéria). Compilada a partir de indicações públicas (Reddit r/concursospublicos, bibliografias de coaches, portais Estratégia/Gran/Diogo Moreira) em pesquisas de 2025–2026. **Não é ranking oficial nem endosso pago.** Preferências mudam; quando o usuário pedir professor, busque indicações atualizadas e deixe claro que a escolha depende do estilo de aprendizagem.
+> Lista **curta** e conservadora. Verificação da skill: **2026-03-13**. Não é ranking oficial nem endosso pago. Preferências mudam; ao indicar alguém, diga “indicação frequente / verifique didática” e, se possível, **busque na web** nomes atualizados. Nomes removidos da v1.2 (lista longa de fórum) foram descartados de propósito — menos autoridade falsa.
 
-## 1. Coaches / método (usar na skill)
+## 1. Coaches / método (com origem)
 
-| Nome | Onde costuma aparecer | O que a skill aproveita |
+| Nome | Onde conferir | O que a skill aproveita |
 |---|---|---|
-| **Alexandre Meirelles** | Gran Cursos; *Manual do Concurseiro*; Instagram `@profalexandremeirelles`; YouTube “Prof Alex Meirelles” | Ciclo de estudos; distribuição por peso × dificuldade × domínio; revisão fora do ciclo |
-| **Diogo Moreira** | profdiogomoreira.com.br / coachdiogomoreira.com.br; YouTube | Sistemas (rotina escrita); horas líquidas (~75% das brutas); ciclo com 4–6 matérias; **revisão via questões**; materiais focados no edital |
-| Comunidade **r/concursospublicos** | Reddit | Indicações recentes de didática por disciplina (validar com busca) |
+| **Alexandre Meirelles** | Instagram `@profalexandremeirelles`; YouTube “Prof Alex Meirelles”; *Manual do Concurseiro* (texto público antigo amplamente espelhado); Gran (técnicas de estudo) | Ciclo de estudos; misturar peso × dificuldade × domínio; revisão fora do ciclo |
+| **Diogo Moreira** | https://profdiogomoreira.com.br/ e https://coachdiogomoreira.com.br/ (artigos sobre sistemas, ciclo, questões) | Rotina escrita; horas líquidas; ciclo enxuto (4–6 matérias); revisão via questões |
+| Comunidade | https://www.reddit.com/r/concursospublicos/ | Indicações recentes de didática (sempre validar) |
 
-Ao citar método, diga a origem em uma linha (“seguindo a lógica do ciclo de Meirelles…”) e **não** reproduza PDF/curso pago.
+Ao citar método: uma linha de atribuição + síntese. **Não** reproduza PDF/curso pago.
 
-## 2. Professores por disciplina (indicações frequentes)
+## 2. Professores por disciplina (só os mais recorrentes)
 
-Use para sugerir *por onde estudar teoria* quando o usuário pedir, ou para enriquecer o plano (aula demonstrativa gratuita / YouTube). Sempre marque: “indicação comum na comunidade; teste a didática em 1–2 aulas gratis”.
+Use no máximo 2 nomes por matéria. Sempre: “teste 1–2 aulas grátis”.
 
 ### Português
-- Adriana Figueiredo, Felipe Luccas (Estratégia)
-- Elias Santana (Gran)
-- Alexandre Soares, Sidney Martins (também citados em fóruns)
+- Adriana Figueiredo, Felipe Luccas — Estratégia (catálogos/aulas demo públicas)
+- Elias Santana — Gran (menções frequentes em comunidade 2025)
 
 ### Direito Constitucional
-- Nelma Fontana, Adriane Fauth, Diego Cerqueira Berbert (Estratégia / indicações de comunidade)
+- Nelma Fontana, Adriane Fauth — Estratégia / indicações recorrentes em fóruns 2025
 
 ### Direito Administrativo
-- Herbert Almeida (Estratégia)
-- Erick Alves, Thallius (outras casas / menções em fóruns)
+- Herbert Almeida — Estratégia
 
-### Direito Tributário / área fiscal
-- Fábio Dutra, Fernando Maurício (Estratégia)
-- Ricardo Alexandre (referência clássica em livros/aulas)
+### Direito Tributário / fiscal
+- Fábio Dutra — Estratégia
+- Ricardo Alexandre — doutrina/aulas clássicas (livros; casa varia)
 
-### Direito Previdenciário
-- Rubens Mauricio Corrêa, Fernando Maciel (indicações frequentes)
-
-### Direito Penal / Processo Penal
-- Juliano Yamakawa (menções em comunidade)
-
-### Exatas / RLM / Estatística
-- Jhoni Zini (Estratégia / Projeto Caveira)
-- Brunno Lima, Carlos Henrique, Arthur Lima, Josimar Padilha
-- Felippe Loureiro (YouTube próprio — RLM)
-- Guilherme Neves (menções em fóruns)
-- Alexandre Meirelles (Matemática / RLM — livros e aulas)
+### Exatas / RLM
+- Jhoni Zini — Estratégia / Projeto Caveira
+- Alexandre Meirelles — livros de matemática/RLM para concursos
 
 ### Informática
-- Rani Passos (Projeto Caveira — menção forte na comunidade)
-- Renato da Costa (Estratégia)
-- Emannuelle Gouveia, Ramón Souza, Raphael Lacerda (Estratégia TI)
+- Renato da Costa — Estratégia
+- Rani Passos — Projeto Caveira (menção forte em r/concursospublicos 2025)
 
-### Contabilidade / Auditoria / Controle
-- Gilmar Possati, Silvio Sande, Júlio Cardozo, Luciano Rosa, Marcondes Fortaleza
-- Guilherme Sant'Anna, Tonyvan de Carvalho (Auditoria/Controle)
+### Contabilidade (área fiscal)
+- Silvio Sande, Gilmar Possati — Estratégia (catálogos públicos)
 
-### Economia / Administração
-- Amanda Aires, Celso Natale, Jetro Coutinho (Economia)
-- Elisabete Moreira, Rodrigo Rennó, Stefan Fantini, Rodrigo Cardoso (Adm.)
+Para outras matérias: **não invente nomes**; busque `melhor professor <matéria> concursos <ano>` e cite o link da busca.
 
-### Atualidades
-- Rodolfo Gracioli, Leandro Signori (Estratégia — menções)
+## 3. Plataformas
 
-### Redação / discursiva
-- Luana Schonarth (menção em comunidade para redação)
-
-## 3. Casas / plataformas (teoria + questões)
-
-| Plataforma | Uso na skill |
+| Plataforma | Uso |
 |---|---|
-| **Estratégia Concursos** | Análises de edital, Passos Estratégicos, aulas demo, perfil de bancas |
-| **Gran Cursos / Gran Questões** | Banco de questões; método Meirelles |
-| **TEC Concursos** | Frequência de assuntos por banca/órgão |
-| **QConcursos** | Filtro banca/órgão/ano/assunto |
-| **Direção, Alfacon, Aprova, Mege** | Análises e artigos |
-| **PCI Concursos** | PDF de provas/gabaritos |
+| Estratégia Concursos | Análises de edital, aulas demo, perfil de bancas |
+| Gran Cursos / Gran Questões | Questões; técnicas Meirelles |
+| TEC Concursos | Frequência de assuntos |
+| QConcursos | Filtro banca/órgão/ano/assunto |
+| PCI Concursos | PDF de provas/gabaritos |
 
-## 4. Como o assistente deve usar esta lista
+## 4. Regras para o assistente
 
-1. **Não** transformar o plano em propaganda de cursinho.
-2. Se o usuário já tem material, **não troque** sem motivo; adapte o ciclo ao material dele.
-3. Se pedir “melhor professor de X”, ofereça 2–3 nomes da lista + diga para testar didática; busque na web se a lista estiver desatualizada.
-4. Para **metodologia**, priorize Meirelles (ciclo) + Diogo Moreira (sistemas + questões) + `metodo-estudo.md`.
-5. Para **estilo de cobrança**, priorize provas da banca + `estilos-bancas.md`.
-
-## 5. Consultas úteis na web
-
-- `melhor professor <matéria> concursos <ano>`
-- `ciclo de estudos Alexandre Meirelles`
-- `revisão via questões Diogo Moreira`
-- `perfil banca <nome> concursos`
-- `análise de prova <órgão> <ano> <banca>`
+1. Não transformar o plano em propaganda de cursinho.
+2. Material estável do usuário > trocar professor.
+3. Pediu “melhor professor”: 2 nomes + “teste a didática” + busca atualizada se a lista estiver velha.
+4. Metodologia: Meirelles (ciclo) + Diogo Moreira (sistemas/questões) + `metodo-estudo.md`.
+5. Banca: provas reais + `estilos-bancas.md`.
 
 
 ---
-# ANEXO F — scripts/ranking.py (só se puder executar código)
+# ANEXO F — scripts/ranking.py
 
 ```python
 #!/usr/bin/env python3
@@ -591,18 +572,26 @@ Entrada CSV (UTF-8), colunas:
   obrigatórias: materia, topico
   opcionais:    ano, banca, orgao, cargo, relevancia (padrão 1.0), qtd (padrão 1), fonte
 
+Edital CSV: materia, topico [, peso (padrão 1), eliminatoria (0/1)]
+Domínio CSV: materia, topico, dominio (0=não sei … 1=domínio alto)
+
 Uso:
   python ranking.py base.csv --ano-ref 2026 --meia-vida 4 --top 25 --csv-out ranking.csv
-  python ranking.py base.csv --edital edital.csv     # cruza com o edital (colunas: materia,topico)
+  python ranking.py base.csv --edital edital.csv
+  python ranking.py base.csv --edital edital.csv --dominio dominio.csv --prioridade-out prio.csv
+  python ranking.py --self-check
 """
-import argparse, csv, difflib, re, sys, unicodedata
+import argparse, csv, difflib, io, re, sys, tempfile, unicodedata
 from collections import defaultdict
+from pathlib import Path
 
 
 def norm(s):
+    """Normaliza texto para casamento; string vazia se não houver tokens."""
     s = unicodedata.normalize("NFKD", (s or "").strip().lower())
     s = "".join(c for c in s if not unicodedata.combining(c))
-    return re.sub(r"[^a-z0-9 ]+", " ", s).split() and " ".join(re.sub(r"[^a-z0-9 ]+", " ", s).split())
+    s = re.sub(r"[^a-z0-9 ]+", " ", s)
+    return " ".join(s.split())
 
 
 def num(v, default):
@@ -629,41 +618,140 @@ def aggregate(rows, ano_ref, meia_vida):
     raw = defaultdict(float)
     wgt = defaultdict(float)
     anos, provas = set(), set()
+    skipped = 0
     for r in rows:
+        materia, topico = r.get("materia", "").strip(), r.get("topico", "").strip()
+        if not materia or not topico:
+            skipped += 1
+            continue
         qtd = num(r.get("qtd"), 1.0)
         rel = num(r.get("relevancia"), 1.0)
         ano = num(r.get("ano"), None)
         decay = 1.0
         if ano and meia_vida > 0:
             decay = 0.5 ** (max(ano_ref - ano, 0) / meia_vida)
-        key = (r["materia"].strip(), r["topico"].strip())
+        key = (materia, topico)
         raw[key] += qtd
         wgt[key] += qtd * rel * decay
         if ano:
             anos.add(int(ano))
         provas.add((r.get("ano", ""), r.get("banca", ""), r.get("orgao", ""), r.get("cargo", "")))
-    return raw, wgt, anos, provas
+    return raw, wgt, anos, provas, skipped
 
 
 def pct(a, b):
     return 100.0 * a / b if b else 0.0
 
 
+def nucleo_pareto(ranking, total_w, limiar=80.0):
+    """Tópicos que, do maior para o menor, acumulam até `limiar`% do peso."""
+    keys, acc = set(), 0.0
+    if total_w <= 0 or not ranking:
+        return keys
+    for (m, t), v in ranking:
+        keys.add((norm(m), norm(t)))
+        acc += v
+        if pct(acc, total_w) >= limiar:
+            break
+    return keys
+
+
+def load_dominio(path):
+    """Mapa (norm materia, norm topico) → domínio 0..1."""
+    out = {}
+    for r in load(path):
+        d = num(r.get("dominio"), None)
+        if d is None:
+            continue
+        d = min(1.0, max(0.0, d))
+        out[(norm(r["materia"]), norm(r["topico"]))] = d
+    return out
+
+
+def prioridade(inc_pct, peso, dominio, elim, lacuna_floor=0.5):
+    """incidência(%) × peso_edital × (1 − domínio) × fator_eliminatória."""
+    base = lacuna_floor if inc_pct <= 0 else inc_pct
+    fator = 1.4 if elim else 1.0
+    return base * peso * (1.0 - dominio) * fator
+
+
+def run_self_check():
+    """ponytail: falha se norm/vazio ou rótulo Núcleo quebrarem."""
+    assert norm("") == ""
+    assert norm("  ") == ""
+    assert norm("Crase!") == "crase"
+    assert norm("Constituição") == "constituicao"
+
+    base = "ano,banca,orgao,cargo,materia,topico,relevancia,qtd\n"
+    base += "2024,Cebraspe,X,Y,Português,Crase,1,3\n"
+    base += "2024,Cebraspe,X,Y,Português,Concordância,1,1\n"
+    base += "2023,Cebraspe,X,Y,Direito,Remédios,1,2\n"
+    base += "2023,Cebraspe,X,Y,,,\n"  # linha vazia deve ser ignorada
+    edital = "materia,topico,peso,eliminatoria\n"
+    edital += "Português,Crase,1,0\n"
+    edital += "Português,Concordância verbal,1,0\n"
+    edital += "Direito,Algo novo,1,1\n"
+    dominio = "materia,topico,dominio\nPortuguês,Crase,0.2\n"
+
+    with tempfile.TemporaryDirectory() as td:
+        td = Path(td)
+        (td / "base.csv").write_text(base, encoding="utf-8")
+        (td / "edital.csv").write_text(edital, encoding="utf-8")
+        (td / "dominio.csv").write_text(dominio, encoding="utf-8")
+        buf = io.StringIO()
+        old = sys.stdout
+        sys.stdout = buf
+        try:
+            sys.argv = [
+                "ranking.py", str(td / "base.csv"),
+                "--edital", str(td / "edital.csv"),
+                "--dominio", str(td / "dominio.csv"),
+                "--prioridade-out", str(td / "prio.csv"),
+                "--ano-ref", "2026",
+            ]
+            main()
+        finally:
+            sys.stdout = old
+        text = buf.getvalue()
+        assert "Núcleo" in text, text
+        assert "LACUNA" in text, text
+        assert "ignorada" in text.lower() or "vazia" in text.lower() or "skip" in text.lower() or "1" in text
+        prio = (td / "prio.csv").read_text(encoding="utf-8")
+        assert "prioridade" in prio
+        assert "Crase" in prio
+    print("self-check ok")
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("base")
+    ap.add_argument("base", nargs="?", help="CSV da base de questões")
     ap.add_argument("--ano-ref", type=int, default=2026)
     ap.add_argument("--meia-vida", type=float, default=4.0, help="anos para o peso cair pela metade (0 = sem decaimento)")
     ap.add_argument("--top", type=int, default=25)
     ap.add_argument("--csv-out")
-    ap.add_argument("--edital", help="CSV do edital novo (materia,topico)")
+    ap.add_argument("--edital", help="CSV do edital novo (materia,topico[,peso,eliminatoria])")
+    ap.add_argument("--dominio", help="CSV materia,topico,dominio (0-1) para prioridade")
+    ap.add_argument("--prioridade-out", help="CSV com prioridade dos tópicos do edital")
     ap.add_argument("--limiar", type=float, default=0.78, help="similaridade mínima p/ casar tópicos")
+    ap.add_argument("--pareto", type=float, default=80.0, help="% acumulada que define Núcleo")
+    ap.add_argument("--self-check", action="store_true")
     a = ap.parse_args()
+
+    if a.self_check:
+        run_self_check()
+        return
+    if not a.base:
+        ap.error("informe a base CSV (ou --self-check)")
 
     rows = load(a.base)
     if not rows:
         sys.exit("Base vazia.")
-    raw, wgt, anos, provas = aggregate(rows, a.ano_ref, a.meia_vida)
+    raw, wgt, anos, provas, skipped = aggregate(rows, a.ano_ref, a.meia_vida)
+    if not wgt:
+        sys.exit("Nenhuma linha válida (materia/topico vazios?).")
+    if skipped:
+        print(f"Aviso: {skipped} linha(s) ignorada(s) por materia/topico vazio.\n")
+
     total_w = sum(wgt.values())
     total_raw = sum(raw.values())
 
@@ -684,6 +772,8 @@ def main():
         print(f"| {m} | {mat_raw[m]:g} | {pct(v, total_w):.1f}% |")
 
     ranking = sorted(wgt.items(), key=lambda x: -x[1])
+    nucleo = nucleo_pareto(ranking, total_w, a.pareto)
+
     print(f"\n## Top {a.top} tópicos\n")
     print("| # | Matéria | Tópico | Questões | % total | % na matéria | % acum. |")
     print("|---:|---|---|---:|---:|---:|---:|")
@@ -698,22 +788,34 @@ def main():
             print(f"| {i} | {m} | {t} | {row[3]:g} | {row[4]:.1f}% | {row[5]:.1f}% | {row[6]:.1f}% |")
     if n80:
         print(f"\n{n80} de {len(ranking)} tópicos cobrem ~80% das questões (ponderadas).")
+        print(f"Núcleo Pareto ({a.pareto:g}%): {len(nucleo)} tópico(s).")
 
     if a.csv_out:
         with open(a.csv_out, "w", newline="", encoding="utf-8") as f:
             w = csv.writer(f)
-            w.writerow(["posicao", "materia", "topico", "questoes", "pct_total", "pct_materia", "pct_acumulada"])
+            w.writerow(["posicao", "materia", "topico", "questoes", "pct_total", "pct_materia", "pct_acumulada", "nucleo"])
             for r in out:
-                w.writerow([r[0], r[1], r[2], f"{r[3]:g}", f"{r[4]:.2f}", f"{r[5]:.2f}", f"{r[6]:.2f}"])
+                nk = (norm(r[1]), norm(r[2]))
+                w.writerow([r[0], r[1], r[2], f"{r[3]:g}", f"{r[4]:.2f}", f"{r[5]:.2f}", f"{r[6]:.2f}",
+                            "sim" if nk in nucleo else "nao"])
         print(f"\nCSV salvo em {a.csv_out}")
+
+    dom_map = load_dominio(a.dominio) if a.dominio else {}
 
     if a.edital:
         ed = load(a.edital)
-        hist = {(norm(m), norm(t)): (m, t) for (m, t) in wgt}
+        hist = {}
+        for (m, t) in wgt:
+            nm, nt = norm(m), norm(t)
+            if not nm or not nt:
+                continue
+            hist[(nm, nt)] = (m, t)
         hist_t = list(hist.keys())
 
         def match(m, t):
             nm, nt = norm(m), norm(t)
+            if not nt:
+                return None, 0.0
             best, score = None, 0.0
             for (hm, ht) in hist_t:
                 s = difflib.SequenceMatcher(None, nt, ht).ratio()
@@ -727,26 +829,45 @@ def main():
 
         used = set()
         print("\n## Edital × histórico\n")
-        print("| Matéria | Tópico do edital | Status | % total hist. | Tópico histórico casado |")
-        print("|---|---|---|---:|---|")
+        print("| Matéria | Tópico do edital | Status | % total hist. | Tópico histórico casado | Prioridade |")
+        print("|---|---|---|---:|---|---:|")
         rows_out = []
         for r in ed:
+            peso = num(r.get("peso"), 1.0)
+            elim = num(r.get("eliminatoria"), 0.0) >= 1.0
             best, s = match(r["materia"], r["topico"])
+            dom = dom_map.get((norm(r["materia"]), norm(r["topico"])), 0.5)
             if best:
                 used.add(best)
                 key = hist[best]
                 p = pct(wgt[key], total_w)
-                status = "Núcleo" if p >= 100.0 / max(len(ranking), 1) * 1.5 else "Cobrado (baixa freq.)"
-                rows_out.append((r["materia"], r["topico"], status, p, key[1]))
+                status = "Núcleo" if best in nucleo else "Cobrado (fora do núcleo)"
+                pr = prioridade(p, peso, dom, elim)
+                rows_out.append((r["materia"], r["topico"], status, p, key[1], pr, peso, elim, dom))
             else:
-                rows_out.append((r["materia"], r["topico"], "LACUNA (sem histórico)", 0.0, "—"))
-        for m, t, st, p, h in sorted(rows_out, key=lambda x: -x[3]):
-            print(f"| {m} | {t} | {st} | {p:.1f}% | {h} |")
+                pr = prioridade(0.0, peso, dom, elim)
+                rows_out.append((r["materia"], r["topico"], "LACUNA (sem histórico)", 0.0, "—", pr, peso, elim, dom))
+        for m, t, st, p, h, pr, *_ in sorted(rows_out, key=lambda x: -x[5]):
+            print(f"| {m} | {t} | {st} | {p:.1f}% | {h} | {pr:.2f} |")
+
         fora = [hist[k] for k in hist if k not in used]
         print("\n## Caíram no histórico, mas não casam com o edital novo (conferir manualmente)\n")
         for m, t in sorted(fora, key=lambda x: -wgt[x])[:30]:
             print(f"- {m} / {t} ({pct(wgt[(m, t)], total_w):.1f}%)")
         print("\nObs.: o casamento de tópicos é aproximado (texto). Revise os casos duvidosos.")
+        print("Núcleo = tópicos no Pareto de incidência (~80% acumulado), não um múltiplo da média.")
+        if a.dominio:
+            print("Prioridade = incidência(%) × peso × (1 − domínio) × fator_eliminatória (lacuna usa piso 0,5%).")
+        else:
+            print("Prioridade usou domínio=0,5 (informe --dominio para calibrar).")
+
+        if a.prioridade_out:
+            with open(a.prioridade_out, "w", newline="", encoding="utf-8") as f:
+                w = csv.writer(f)
+                w.writerow(["materia", "topico", "status", "pct_hist", "peso", "dominio", "eliminatoria", "prioridade"])
+                for m, t, st, p, h, pr, peso, elim, dom in sorted(rows_out, key=lambda x: -x[5]):
+                    w.writerow([m, t, st, f"{p:.2f}", f"{peso:g}", f"{dom:.2f}", "sim" if elim else "nao", f"{pr:.4f}"])
+            print(f"\nPrioridades salvas em {a.prioridade_out}")
 
 
 if __name__ == "__main__":

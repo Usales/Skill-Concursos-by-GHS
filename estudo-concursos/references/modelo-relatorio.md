@@ -14,8 +14,9 @@
 Linha final: "X tópicos cobrem ~80% das questões."
 
 ## 3. Análise do edital
-Tabela: matéria | tópico | status (Núcleo / Lacuna / Novo / Saiu / Fora) | probabilidade | justificativa de 1 linha
+Tabela: matéria | tópico | status (Núcleo / Cobrado fora do núcleo / Lacuna / Novo / Saiu / Fora) | % hist. | prioridade (script) | justificativa de 1 linha
 Pontos de atenção: pesos, eliminatórias / nota mínima, discursiva, TAF, etapas, pontuação negativa.
+Núcleo = Pareto ~80% da incidência (saída do `ranking.py`), não “achismo”.
 
 ## 4. Banca e padrão de cobrança
 Estilo da banca (formato, penalidade, enunciado, pegadinhas), tática de chute/branco, fonte das observações. Remeter a provas recentes + `estilos-bancas.md`.

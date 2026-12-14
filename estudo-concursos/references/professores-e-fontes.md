@@ -1,92 +1,62 @@
-# Professores, coaches e fontes que auxiliam o desenvolvimento
+# Professores, coaches e fontes
 
-> Lista de referência para a skill (metodologia + indicação de didática por matéria). Compilada a partir de indicações públicas (Reddit r/concursospublicos, bibliografias de coaches, portais Estratégia/Gran/Diogo Moreira) em pesquisas de 2025–2026. **Não é ranking oficial nem endosso pago.** Preferências mudam; quando o usuário pedir professor, busque indicações atualizadas e deixe claro que a escolha depende do estilo de aprendizagem.
+> Lista **curta** e conservadora. Verificação da skill: **2026-03-13**. Não é ranking oficial nem endosso pago. Preferências mudam; ao indicar alguém, diga “indicação frequente / verifique didática” e, se possível, **busque na web** nomes atualizados. Nomes removidos da v1.2 (lista longa de fórum) foram descartados de propósito — menos autoridade falsa.
 
-## 1. Coaches / método (usar na skill)
+## 1. Coaches / método (com origem)
 
-| Nome | Onde costuma aparecer | O que a skill aproveita |
+| Nome | Onde conferir | O que a skill aproveita |
 |---|---|---|
-| **Alexandre Meirelles** | Gran Cursos; *Manual do Concurseiro*; Instagram `@profalexandremeirelles`; YouTube “Prof Alex Meirelles” | Ciclo de estudos; distribuição por peso × dificuldade × domínio; revisão fora do ciclo |
-| **Diogo Moreira** | profdiogomoreira.com.br / coachdiogomoreira.com.br; YouTube | Sistemas (rotina escrita); horas líquidas (~75% das brutas); ciclo com 4–6 matérias; **revisão via questões**; materiais focados no edital |
-| Comunidade **r/concursospublicos** | Reddit | Indicações recentes de didática por disciplina (validar com busca) |
+| **Alexandre Meirelles** | Instagram `@profalexandremeirelles`; YouTube “Prof Alex Meirelles”; *Manual do Concurseiro* (texto público antigo amplamente espelhado); Gran (técnicas de estudo) | Ciclo de estudos; misturar peso × dificuldade × domínio; revisão fora do ciclo |
+| **Diogo Moreira** | https://profdiogomoreira.com.br/ e https://coachdiogomoreira.com.br/ (artigos sobre sistemas, ciclo, questões) | Rotina escrita; horas líquidas; ciclo enxuto (4–6 matérias); revisão via questões |
+| Comunidade | https://www.reddit.com/r/concursospublicos/ | Indicações recentes de didática (sempre validar) |
 
-Ao citar método, diga a origem em uma linha (“seguindo a lógica do ciclo de Meirelles…”) e **não** reproduza PDF/curso pago.
+Ao citar método: uma linha de atribuição + síntese. **Não** reproduza PDF/curso pago.
 
-## 2. Professores por disciplina (indicações frequentes)
+## 2. Professores por disciplina (só os mais recorrentes)
 
-Use para sugerir *por onde estudar teoria* quando o usuário pedir, ou para enriquecer o plano (aula demonstrativa gratuita / YouTube). Sempre marque: “indicação comum na comunidade; teste a didática em 1–2 aulas gratis”.
+Use no máximo 2 nomes por matéria. Sempre: “teste 1–2 aulas grátis”.
 
 ### Português
-- Adriana Figueiredo, Felipe Luccas (Estratégia)
-- Elias Santana (Gran)
-- Alexandre Soares, Sidney Martins (também citados em fóruns)
+- Adriana Figueiredo, Felipe Luccas — Estratégia (catálogos/aulas demo públicas)
+- Elias Santana — Gran (menções frequentes em comunidade 2025)
 
 ### Direito Constitucional
-- Nelma Fontana, Adriane Fauth, Diego Cerqueira Berbert (Estratégia / indicações de comunidade)
+- Nelma Fontana, Adriane Fauth — Estratégia / indicações recorrentes em fóruns 2025
 
 ### Direito Administrativo
-- Herbert Almeida (Estratégia)
-- Erick Alves, Thallius (outras casas / menções em fóruns)
+- Herbert Almeida — Estratégia
 
-### Direito Tributário / área fiscal
-- Fábio Dutra, Fernando Maurício (Estratégia)
-- Ricardo Alexandre (referência clássica em livros/aulas)
+### Direito Tributário / fiscal
+- Fábio Dutra — Estratégia
+- Ricardo Alexandre — doutrina/aulas clássicas (livros; casa varia)
 
-### Direito Previdenciário
-- Rubens Mauricio Corrêa, Fernando Maciel (indicações frequentes)
-
-### Direito Penal / Processo Penal
-- Juliano Yamakawa (menções em comunidade)
-
-### Exatas / RLM / Estatística
-- Jhoni Zini (Estratégia / Projeto Caveira)
-- Brunno Lima, Carlos Henrique, Arthur Lima, Josimar Padilha
-- Felippe Loureiro (YouTube próprio — RLM)
-- Guilherme Neves (menções em fóruns)
-- Alexandre Meirelles (Matemática / RLM — livros e aulas)
+### Exatas / RLM
+- Jhoni Zini — Estratégia / Projeto Caveira
+- Alexandre Meirelles — livros de matemática/RLM para concursos
 
 ### Informática
-- Rani Passos (Projeto Caveira — menção forte na comunidade)
-- Renato da Costa (Estratégia)
-- Emannuelle Gouveia, Ramón Souza, Raphael Lacerda (Estratégia TI)
+- Renato da Costa — Estratégia
+- Rani Passos — Projeto Caveira (menção forte em r/concursospublicos 2025)
 
-### Contabilidade / Auditoria / Controle
-- Gilmar Possati, Silvio Sande, Júlio Cardozo, Luciano Rosa, Marcondes Fortaleza
-- Guilherme Sant'Anna, Tonyvan de Carvalho (Auditoria/Controle)
+### Contabilidade (área fiscal)
+- Silvio Sande, Gilmar Possati — Estratégia (catálogos públicos)
 
-### Economia / Administração
-- Amanda Aires, Celso Natale, Jetro Coutinho (Economia)
-- Elisabete Moreira, Rodrigo Rennó, Stefan Fantini, Rodrigo Cardoso (Adm.)
+Para outras matérias: **não invente nomes**; busque `melhor professor <matéria> concursos <ano>` e cite o link da busca.
 
-### Atualidades
-- Rodolfo Gracioli, Leandro Signori (Estratégia — menções)
+## 3. Plataformas
 
-### Redação / discursiva
-- Luana Schonarth (menção em comunidade para redação)
-
-## 3. Casas / plataformas (teoria + questões)
-
-| Plataforma | Uso na skill |
+| Plataforma | Uso |
 |---|---|
-| **Estratégia Concursos** | Análises de edital, Passos Estratégicos, aulas demo, perfil de bancas |
-| **Gran Cursos / Gran Questões** | Banco de questões; método Meirelles |
-| **TEC Concursos** | Frequência de assuntos por banca/órgão |
-| **QConcursos** | Filtro banca/órgão/ano/assunto |
-| **Direção, Alfacon, Aprova, Mege** | Análises e artigos |
-| **PCI Concursos** | PDF de provas/gabaritos |
+| Estratégia Concursos | Análises de edital, aulas demo, perfil de bancas |
+| Gran Cursos / Gran Questões | Questões; técnicas Meirelles |
+| TEC Concursos | Frequência de assuntos |
+| QConcursos | Filtro banca/órgão/ano/assunto |
+| PCI Concursos | PDF de provas/gabaritos |
 
-## 4. Como o assistente deve usar esta lista
+## 4. Regras para o assistente
 
-1. **Não** transformar o plano em propaganda de cursinho.
-2. Se o usuário já tem material, **não troque** sem motivo; adapte o ciclo ao material dele.
-3. Se pedir “melhor professor de X”, ofereça 2–3 nomes da lista + diga para testar didática; busque na web se a lista estiver desatualizada.
-4. Para **metodologia**, priorize Meirelles (ciclo) + Diogo Moreira (sistemas + questões) + `metodo-estudo.md`.
-5. Para **estilo de cobrança**, priorize provas da banca + `estilos-bancas.md`.
-
-## 5. Consultas úteis na web
-
-- `melhor professor <matéria> concursos <ano>`
-- `ciclo de estudos Alexandre Meirelles`
-- `revisão via questões Diogo Moreira`
-- `perfil banca <nome> concursos`
-- `análise de prova <órgão> <ano> <banca>`
+1. Não transformar o plano em propaganda de cursinho.
+2. Material estável do usuário > trocar professor.
+3. Pediu “melhor professor”: 2 nomes + “teste a didática” + busca atualizada se a lista estiver velha.
+4. Metodologia: Meirelles (ciclo) + Diogo Moreira (sistemas/questões) + `metodo-estudo.md`.
+5. Banca: provas reais + `estilos-bancas.md`.

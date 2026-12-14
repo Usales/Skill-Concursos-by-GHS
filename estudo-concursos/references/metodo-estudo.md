@@ -1,6 +1,6 @@
 # Método de estudo (síntese de coaches e professores)
 
-> Síntese operacional para a skill. Inspirada em práticas públicas de **Alexandre Meirelles** (ciclo de estudos / *Manual do Concurseiro*), **Diogo Moreira** (sistemas, horas líquidas, revisão via questões) e princípios de aprendizagem (recuperação ativa + revisão espaçada). Não substitui material pago desses autores; não copie PDFs ou cursos.
+> Síntese operacional para a skill. Inspirada em práticas públicas de **Alexandre Meirelles** (ciclo de estudos / *Manual do Concurseiro* — textos e entrevistas públicas; ex.: materiais citados em estudaqui.com e Gran) e **Diogo Moreira** (sistemas e revisão via questões — artigos em profdiogomoreira.com.br / coachdiogomoreira.com.br), mais princípios gerais de aprendizagem (recuperação ativa + revisão espaçada). Números sem link de origem são **regra de bolso da skill**, não citação literal. Não substitui material pago; não copie PDFs ou cursos.
 
 ## 1. Prioridade vem dos dados, rotina vem do ciclo
 
@@ -31,9 +31,10 @@ Regras:
 
 Quando preferir cronograma por dia: agenda fixa e previsível (ex.: sempre 2h após o trabalho). Declare a escolha ao usuário.
 
-## 3. Horas líquidas (Diogo Moreira)
+## 3. Horas líquidas
 
-- Planeje **horas líquidas**, não brutas. Regra de bolso: líquidas ≈ **75%** das brutas.
+- Planeje **horas líquidas**, não brutas (ênfase comum em coaches, incl. Diogo Moreira: meta do que de fato estudou, não do tempo sentado).
+- **Regra de bolso desta skill** (não é citação literal): líquidas ≈ **70–80%** das brutas; use 75% se precisar de um número único.
 - Defina meta diária por escrito (seg–dom). Quem trabalha: gás no fim de semana; quem não trabalha: gás na semana e descanso real no domingo.
 - Intervalos curtos (até ~15 min) entre blocos; sono e consistência batem “maratonas” pontuais.
 

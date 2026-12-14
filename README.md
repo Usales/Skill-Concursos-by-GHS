@@ -1,32 +1,35 @@
 # Estudo para Concursos — by Gabriel Henriques Sales
 
-A skill segue o formato aberto **Agent Skills** (uma pasta com `SKILL.md`), então o mesmo conteúdo funciona em vários assistentes. Conteúdo do pacote:
+Skill no formato aberto **Agent Skills** (`SKILL.md` + referências + script). Licença: [MIT](LICENSE).
 
-- `estudo-concursos.skill` — pasta completa empacotada (SKILL.md + referências + script de ranking).
-- `estudo-concursos/` — fonte descompactada para editar e versionar.
-- `estudo-concursos-prompt-unico.md` — tudo em um único texto para colar em chats sem suporte a skills.
-
-## O que a v1.2 adiciona
-
-- Ciclo de estudos (lógica Meirelles) + horas líquidas e revisão via questões (Diogo Moreira).
-- Perfis das bancas (Cebraspe, FGV, FCC, Vunesp…) e tática de prova.
-- Mapa de professores/coaches por disciplina e fontes públicas.
-- Modo C: pedido só de método, professor ou rotina.
-- Relatório com seção explícita de ciclo e, se pedido, indicações de material.
-
-## Como usar em cada lugar
+## Instalação rápida
 
 | Onde | Como |
 |---|---|
-| **Claude (claude.ai / app)** | Baixe `estudo-concursos.skill` e carregue em Configurações → Skills (ou salve pelo card do arquivo, se a sua conta permitir). |
-| **Claude Code, Cursor, Codex CLI, Gemini CLI e outros agentes que leem SKILL.md** | Descompacte o `.skill` (é um .zip) e copie a pasta `estudo-concursos/` para o diretório de skills da ferramenta (por exemplo `.claude/skills/` ou o indicado na documentação dela). |
-| **Muse (Meta)** | Não há instalação oficial de skills até onde pude confirmar. Abra `estudo-concursos-prompt-unico.md`, cole no início do chat e peça: "Use as instruções acima. Quero estudar para <concurso>". |
-| **ChatGPT, Gemini, outros chats** | Mesmo método do Muse: cole o texto único no início da conversa (ou nas instruções de um projeto/GPT/Gem personalizado). |
+| **Claude (claude.ai) com Skills** | Baixe `estudo-concursos.skill` da [última release](https://github.com/Usales/Skill-Concursos-by-GHS/releases) (preferível) ou da raiz do repo e carregue em Configurações → Skills. |
+| **Cursor / Claude Code / Codex / Gemini CLI** | Copie a pasta `estudo-concursos/` para o diretório de skills da ferramenta. |
+| **Muse, ChatGPT, Gemini (chat web)** | Não há `.skill`. Cole `estudo-concursos-prompt-nucleo.md`. Se precisar de bancas/método/professores/script, cole o anexo do repo ou use `estudo-concursos-prompt-unico.md` (completo, maior). |
 
-## O que muda conforme o assistente
+## Build (obrigatório após editar a pasta)
 
-- **Com busca na web + Python**: fluxo completo e ranking calculado pelo script.
-- **Com busca, sem Python**: o ranking é feito à mão (método descrito na skill).
-- **Sem busca**: o assistente entrega a lista de sites e pede que você cole provas, tabela de incidência (TEC Concursos, Estratégia) e edital. Ele não deve fingir que pesquisou.
+```bash
+python build.py --check
+```
 
-Dica: em qualquer assistente, a qualidade do resultado depende de você enviar o **edital** (PDF ou texto) e dizer a **banca**, o **cargo** e suas **horas líquidas** de estudo.
+Isso regenera o zip **com barras `/`** (compatível com Linux/macOS/claude.ai), o prompt-núcleo e o prompt completo, e roda o self-check do `ranking.py`.
+
+Não use `Compress-Archive` do PowerShell para o `.skill` — ele grava `\` nos nomes.
+
+## Exemplo
+
+Veja `examples/README.md` (CSV mínimo + comandos).
+
+## O que a skill faz
+
+1. Busca provas / incidência  
+2. Ranking ponderado (recência × relevância)  
+3. Cruza edital (Núcleo = Pareto ~80%)  
+4. Prioridade com `--dominio`  
+5. Adapta por banca + ciclo de estudos  
+
+Detalhes: `CHANGELOG.md` e `estudo-concursos/SKILL.md`.
