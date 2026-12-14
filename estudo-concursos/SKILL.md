@@ -1,41 +1,64 @@
 ---
 name: estudo-concursos
-description: Estratégia de estudo para concursos públicos brasileiros, criada por Gabriel Henriques Sales. Busca provas anteriores, agrupa as questões por matéria e tópico, gera ranking de incidência em porcentagem, cruza com o edital novo para achar lacunas, alerta quando a banca muda e busca questões parecidas de cargos semelhantes da mesma banca. Use SEMPRE que o usuário falar de concurso, edital, banca (Cebraspe, FGV, FCC, Vunesp, Cesgranrio, IBFC, Quadrix, AOCP), o que mais cai, o que estudar, provas anteriores, incidência de assuntos, cronograma de estudos para concurso, ou citar um concurso específico (PRF, PF, INSS, TRF, tribunais, bancos, prefeituras etc.) ou um tema/matéria de concurso (por exemplo, Português para concursos), mesmo que ele não peça a "skill" explicitamente.
+description: >
+  Estratégia de estudo para concursos públicos brasileiros, criada por Gabriel Henriques Sales.
+  Busca provas anteriores, agrupa questões por matéria/tópico, gera ranking de incidência (%),
+  cruza com o edital novo, alerta mudança de banca, busca questões de cargos semelhantes,
+  monta ciclo de estudos (Meirelles) com revisão via questões (Diogo Moreira) e indica
+  professores/fontes por disciplina. Use SEMPRE que o usuário falar de concurso, edital, banca
+  (Cebraspe, FGV, FCC, Vunesp, Cesgranrio, IBFC, Quadrix, AOCP), o que mais cai, o que estudar,
+  provas anteriores, incidência, cronograma/ciclo de estudos, professores de concurso, ou citar
+  concurso específico (PRF, PF, INSS, TRF, tribunais, bancos, prefeituras etc.) ou matéria de
+  concurso (ex.: Português para concursos), mesmo sem pedir a "skill" explicitamente.
 compatibility: Funciona em qualquer assistente que leia SKILL.md (Claude, Muse, ChatGPT, Gemini, Cursor, Codex e outros). Ideal com busca na web; Python 3 opcional. Sem essas ferramentas, usa o modo de contingência descrito na skill.
 metadata:
   author: Gabriel Henriques Sales
-  version: "1.1"
+  version: "1.2"
 ---
 
 # Estudo para Concursos — by Gabriel Henriques Sales
 
-Transforma "não sei o que estudar" em um plano baseado em dados: o que mais caiu, o que o edital novo cobra, e o que treinar.
+Transforma "não sei o que estudar" em um plano baseado em dados: o que mais caiu, o que o edital novo cobra, como a banca cobra, e como treinar (ciclo + questões).
 
 ## Princípios (leia antes de começar)
 
 1. **Nunca invente dados.** Porcentagem só existe se vier de questões realmente levantadas. Sempre informe a amostra ("baseado em N questões de M provas, anos X–Y").
 2. **Diga a origem de cada número**: contagem manual a partir de provas, estatística publicada por site (ex.: TEC Concursos) ou estimativa. Estimativa deve vir marcada como tal.
-3. **Direitos autorais**: não reproduza provas/questões inteiras nem conteúdo pago. Cite fonte, link, ano, banca e tópico; resuma o enunciado se necessário.
+3. **Direitos autorais**: não reproduza provas/questões inteiras nem conteúdo pago (PDFs de cursinho, Manual do Concurseiro completo, etc.). Cite fonte, link, ano, banca e tópico; resuma o enunciado se necessário. Métodos de coaches podem ser *sintetizados* com atribuição (veja `references/metodo-estudo.md`).
 4. **Honestidade sobre acesso**: se um site exigir login/pagamento ou não carregar, diga e peça ao usuário para colar/exportar os dados (veja "Plano B").
-5. Responda em português do Brasil.
+5. **Método > motivação**: priorize sistemas (horas líquidas, ciclo, caderno de erros) em vez de dicas vagas.
+6. Responda em português do Brasil.
+
+## Referências internas (ler sob demanda)
+
+| Arquivo | Quando abrir |
+|---|---|
+| `references/sites-provas.md` | Buscar provas, gabaritos, incidência |
+| `references/estilos-bancas.md` | Passo 5 e seção "Banca" do relatório |
+| `references/metodo-estudo.md` | Passo 7 (ciclo, revisões, método por matéria) |
+| `references/professores-e-fontes.md` | Usuário pede professor/cursinho ou falta didática |
+| `references/modelo-relatorio.md` | Formato da entrega final |
+| `scripts/ranking.py` | Calcular ranking / cruzar edital |
 
 ## Passo 0 — Entender o pedido
 
 Identifique o modo:
 
-- **Modo A — Concurso específico** (ex.: "PRF 2027", "TRF-3 Analista"): fluxo completo abaixo.
+- **Modo A — Concurso específico** (ex.: "PRF 2027", "TRF-3 Analista"): fluxo completo (passos 1–7).
 - **Modo B — Tema/matéria** (ex.: "Direito Constitucional para concursos"): pule a busca por concurso; levante incidência do tema *por banca* e pergunte (uma pergunta só) qual banca/carreira interessa, ou entregue panorama das principais bancas.
+- **Modo C — Método / professor / rotina** (ex.: "como montar ciclo", "melhor professor de RLM"): use `metodo-estudo.md` e `professores-e-fontes.md`; ainda assim pergunte concurso/banca se for montar plano concreto.
 
-Colete, perguntando só o que faltar (no máximo uma pergunta por vez; se der para assumir, assuma e declare a suposição): concurso/cargo, banca (atual ou esperada), se há edital novo (pedir o PDF/texto), data da prova, horas de estudo por semana.
+Colete, perguntando só o que faltar (no máximo uma pergunta por vez; se der para assumir, assuma e declare a suposição): concurso/cargo, banca (atual ou esperada), se há edital novo (pedir o PDF/texto), data da prova, **horas líquidas** por dia/semana, nível por matéria (fraco/médio/forte), se já tem material de cursinho.
 
 ## Passo 1 — Buscar provas antigas (Modo A)
 
-Use a ferramenta de busca na web e a de abrir páginas, se o ambiente tiver. Consulte `references/sites-provas.md` para a lista de sites com acesso livre (sites das bancas, PCI Concursos, portais dos órgãos) e sites com estatística de incidência (TEC Concursos, Estratégia, QConcursos, Gran).
+Use a ferramenta de busca na web e a de abrir páginas, se o ambiente tiver. Consulte `references/sites-provas.md`.
 
 Ordem de busca:
 1. Provas e gabaritos **do mesmo concurso/cargo** (últimas 3–5 edições).
 2. Estatística de incidência publicada (TEC Concursos / Estratégia) para o órgão/cargo, quando acessível.
-3. Provas **da mesma banca em cargos semelhantes** do mesmo órgão ou área (veja Passo 5).
+3. Provas **da mesma banca em cargos semelhantes** do mesmo órgão ou área (veja Passo 6).
+4. Análises públicas de prova ("análise de prova \<órgão\> \<ano\>") para cruzar padrões — sem copiar material pago.
 
 Entregue ao usuário a lista de links encontrados (prova + gabarito) para ele conferir. Pesquise cada edição separadamente, com consultas curtas (por exemplo, prova PRF 2021 Cebraspe).
 
@@ -48,7 +71,8 @@ Para cada questão (ou cada item, no Cebraspe certo/errado) registre uma linha e
 - `materia`/`topico` com nomes padronizados (use o vocabulário do edital: ex. "Português" / "Crase", "Concordância verbal").
 - `relevancia`: 1.0 para mesmo concurso+cargo+banca; 0.6–0.8 para cargo semelhante da mesma banca; 0.4–0.5 para outra banca. Declare esses pesos ao usuário.
 - Quando só houver a estatística pronta de um site (sem questões individuais), registre como linha agregada com a coluna `qtd` e marque a fonte.
-- Salve em `/home/claude/base_questoes.csv`.
+- Salve em `base_questoes.csv` (caminho do ambiente: workspace do usuário ou `/home/claude/` se for o caso).
+- **Questões anuladas / gabarito retificado**: não entram no ranking (ou entram marcadas e excluídas do cálculo).
 
 Se a amostra for pequena (< ~30 questões por matéria), avise que o ranking é indicativo, não conclusivo.
 
@@ -83,20 +107,30 @@ Classifique cada tópico do edital:
 - **Saiu do edital**: caía antes e não está mais → rebaixar prioridade.
 - **Fora do edital**: apareceu em prova antiga, mas não está no novo edital → não estudar (salvo se a redação do edital for genérica, ex. "noções de...").
 
-Confira também mudanças de peso/número de questões por matéria, critérios de eliminação por matéria, prova discursiva/redação, TAF e etapas, pois alteram a estratégia.
+Confira também (alteram a estratégia):
+- peso / número de questões por matéria;
+- **nota mínima / caráter eliminatório** por disciplina;
+- prova discursiva / redação;
+- TAF e demais etapas;
+- pontuação negativa.
 
 Depois de agrupar com o que pode cair, relacione cada tópico do edital a um nível de probabilidade (Alta / Média / Baixa / Incerta) com justificativa de uma linha ancorada nos dados.
 
 ## Passo 5 — Banca diferente? Alerta e plano de adaptação
 
-Compare a banca do edital novo com a das provas históricas. **Se mudou, abra o relatório com um alerta em destaque:**
+Compare a banca do edital novo com a das provas históricas. Consulte `references/estilos-bancas.md` e **pesquise provas recentes** da banca-alvo.
+
+**Se mudou, abra o relatório com um alerta em destaque:**
 
 > ⚠️ A banca mudou de X para Y. O ranking histórico perde parte da validade: estilo, profundidade, jurisprudência cobrada e formato (certo/errado vs. múltipla escolha, pontuação negativa) podem mudar.
 
 Então:
-1. Descreva o estilo da nova banca (formato, pegadinhas típicas, matérias que ela costuma privilegiar) com base em provas dela — pesquise, não suponha.
+1. Descreva o estilo da nova banca (formato, penalidade, pegadinhas típicas) com base em provas dela — pesquise, não invente; o quadro em `estilos-bancas.md` é ponto de partida.
 2. Reduza o peso do histórico da banca antiga (`relevancia` 0.4–0.5) e recalcule.
 3. Levante provas da **nova banca** para o mesmo órgão ou, se não houver, para órgãos/áreas parecidas.
+4. Ajuste a tática de prova: Cebraspe com penalidade ≠ “marcar tudo”; FGV ≠ FCC em literalidade vs. caso concreto.
+
+Mesmo **sem** mudança de banca, inclua no relatório um parágrafo curto do padrão de cobrança da banca-alvo.
 
 ## Passo 6 — Cargos semelhantes da mesma banca + questões parecidas
 
@@ -107,14 +141,19 @@ Busque concursos recentes **da mesma banca** para cargos/carreiras afins (ex.: P
 
 ## Passo 7 — Plano de estudo e treino
 
-Com base nas horas semanais e na data da prova, monte:
-- ordem de estudo por prioridade (peso × incidência × domínio atual do usuário; pergunte o nível se não souber);
-- ciclo semanal: teoria → questões → revisão de erros;
-- metas de questões por tópico (ex.: 20–30 questões do núcleo antes de passar ao próximo);
-- revisões espaçadas (24h, 7d, 30d) e simulados com a banca-alvo;
-- caderno de erros: tópico, motivo do erro (teoria, atenção, pegadinha da banca).
+Siga `references/metodo-estudo.md`. Com horas líquidas e data da prova, monte:
 
-Ofereça entregar em planilha `.xlsx` (ranking + edital + cronograma) ou documento, conforme o usuário preferir.
+1. **Ordem de prioridade** dos tópicos: `incidência × peso no edital × (1 − domínio) × fator_eliminatória`.
+2. **Ciclo de estudos** (padrão; Meirelles): fila de blocos 45–90 min, 12–24h por volta, 4–6 matérias no início; intercalar lei/decoreba com raciocínio; anotar ponto de parada. Alternativa: cronograma por dia se a agenda for fixa — declare a escolha.
+3. **Dentro do bloco**: teoria ativa → questões da banca → caderno de erros. Proporção migra de ~50/50 no início para **~30–40% teoria / 60–70% questões** no meio-fim.
+4. **Revisão**: preferir **revisão via questões** (ao estudar tópico N, questões de N−1 — Diogo Moreira); complementar com espaçamento 1d / 7d / 21–30d quando fizer sentido. Revisão fica **fora** da fila do ciclo (ou como blocos REV explícitos).
+5. **Metas**: 20–30 questões do núcleo por tópico antes de avançar (ajuste à dificuldade); simulados no formato da banca a cada X semanas.
+6. **Caderno de erros**: `data | matéria | tópico | banca/ano | motivo (teoria/atenção/pegadinha/cálculo) | regra em 1 frase | revisar_em`.
+7. **Método por tipo de matéria** (Direito, Português, Exatas, TI): ver seção 5 de `metodo-estudo.md`.
+8. **Professores / material** (opcional): se o usuário não tiver cursinho ou pedir indicação, use `references/professores-e-fontes.md` (2–3 nomes, testar didática; não trocar material estável sem motivo).
+9. **Retas finais** (últimas ~2 semanas): pouco conteúdo novo; simulados + erros + resumos.
+
+Ofereça entregar em planilha `.xlsx` (ranking + edital + ciclo/cronograma) ou documento, conforme o usuário preferir.
 
 ## Compatibilidade e modo de contingência
 
@@ -139,7 +178,7 @@ Os nomes das ferramentas variam de assistente para assistente. Onde esta skill d
 
 ## Formato do relatório
 
-Siga `references/modelo-relatorio.md`. Resumo: alerta de banca (se houver) → amostra e fontes → ranking → análise do edital → questões parecidas → plano. Termine com a assinatura:
+Siga `references/modelo-relatorio.md`. Resumo: alerta de banca (se houver) → amostra e fontes → ranking → análise do edital → padrão da banca → questões parecidas → plano (ciclo + revisões) → professores/material (se pedido). Termine com a assinatura:
 
 *Estudo estruturado com a skill Estudo para Concursos — by Gabriel Henriques Sales.*
 
@@ -148,3 +187,4 @@ Siga `references/modelo-relatorio.md`. Resumo: alerta de banca (se houver) → a
 - Peça ao usuário para colar a tabela de incidência do TEC Concursos/Estratégia (print, texto ou CSV) e processe-a com `scripts/ranking.py`.
 - Se só houver edital e nenhuma prova, entregue um plano baseado em estrutura do edital e peso das matérias, **marcando claramente que não há dado histórico**.
 - Se o concurso é novo e sem edital, use o edital do último concurso do mesmo órgão como proxy, avisando que é uma suposição.
+- Se pedir só método/ciclo sem concurso definido, entregue o ciclo genérico de `metodo-estudo.md` e peça o edital para calibrar pesos.

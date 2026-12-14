@@ -35,6 +35,17 @@
 - **Gran Cursos Online / Gran Questões** (gran.com.br): banco de questões e análises.
 - **Direção Concursos, Alfacon, Aprova Concursos, Mege (Direito)**: artigos e análises de provas.
 
+## 3.1 Método, coaches e aulas gratuitas
+
+(Para ciclo, revisão e didática — detalhe em `professores-e-fontes.md` e `metodo-estudo.md`.)
+
+- **Alexandre Meirelles** — ciclo de estudos / técnicas (Gran; YouTube “Prof Alex Meirelles”; Instagram `@profalexandremeirelles`).
+- **Diogo Moreira** — sistemas, horas líquidas, revisão via questões (site/YouTube do professor).
+- Canais oficiais **Estratégia Concursos** e **Gran Cursos** no YouTube: aulas demonstrativas e análises de edital/prova.
+- Comunidade **r/concursospublicos** (Reddit): indicações recentes de professores (validar).
+
+Não reproduza material pago; use só o que for público ou o que o usuário colar.
+
 ## 4. Como buscar (consultas curtas e distintas)
 
 - `prova <órgão> <ano> <banca>`
@@ -43,6 +54,9 @@
 - `o que mais cai <órgão> <cargo>`
 - `edital <órgão> <ano> pdf`
 - `concursos <banca> <área afim> <ano>` (para cargos semelhantes)
+- `análise de prova <órgão> <ano> <banca>`
+- `perfil banca <nome> concursos`
+- `ciclo de estudos concursos Meirelles` / `revisão via questões Diogo Moreira`
 
 ## 5. Regras de uso
 

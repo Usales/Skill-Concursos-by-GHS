@@ -2,8 +2,17 @@
 
 A skill segue o formato aberto **Agent Skills** (uma pasta com `SKILL.md`), então o mesmo conteúdo funciona em vários assistentes. Conteúdo do pacote:
 
-- `estudo-concursos.skill` — pasta completa (SKILL.md + sites + modelo de relatório + script de ranking).
+- `estudo-concursos.skill` — pasta completa empacotada (SKILL.md + referências + script de ranking).
+- `estudo-concursos/` — fonte descompactada para editar e versionar.
 - `estudo-concursos-prompt-unico.md` — tudo em um único texto para colar em chats sem suporte a skills.
+
+## O que a v1.2 adiciona
+
+- Ciclo de estudos (lógica Meirelles) + horas líquidas e revisão via questões (Diogo Moreira).
+- Perfis das bancas (Cebraspe, FGV, FCC, Vunesp…) e tática de prova.
+- Mapa de professores/coaches por disciplina e fontes públicas.
+- Modo C: pedido só de método, professor ou rotina.
+- Relatório com seção explícita de ciclo e, se pedido, indicações de material.
 
 ## Como usar em cada lugar
 
@@ -20,4 +29,4 @@ A skill segue o formato aberto **Agent Skills** (uma pasta com `SKILL.md`), ent�
 - **Com busca, sem Python**: o ranking é feito à mão (método descrito na skill).
 - **Sem busca**: o assistente entrega a lista de sites e pede que você cole provas, tabela de incidência (TEC Concursos, Estratégia) e edital. Ele não deve fingir que pesquisou.
 
-Dica: em qualquer assistente, a qualidade do resultado depende de você enviar o **edital** (PDF ou texto) e dizer a **banca** e o **cargo**.
+Dica: em qualquer assistente, a qualidade do resultado depende de você enviar o **edital** (PDF ou texto) e dizer a **banca**, o **cargo** e suas **horas líquidas** de estudo.
