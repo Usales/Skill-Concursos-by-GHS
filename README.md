@@ -41,7 +41,7 @@ python estudo-concursos/scripts/ranking.py examples/base_exemplo_FICTICIA.csv \
   --edital-anterior examples/edital_anterior_exemplo_FICTICIO.csv
 ```
 
-Só usa a biblioteca padrão do Python 3.8+. Ele:
+Só usa a biblioteca padrão do Python 3.11+ (CI testa 3.11 e 3.12). Ele:
 
 - calcula incidência por matéria e tópico, com peso por recência e relevância;
 - marca **Núcleo** (tópicos dentro dos primeiros 80% da incidência), **Cobrado**, **Raro** e **Lacuna**;

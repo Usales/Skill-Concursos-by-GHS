@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """ranking.py (v1.3) — ranking de incidência por matéria/tópico e cruzamento com o edital.
 
-Só usa a biblioteca padrão do Python 3.8+. Não acessa a internet.
+Só usa a biblioteca padrão do Python 3.11+. Não acessa a internet.
 
 Base de questões (CSV, UTF-8, vírgula ou ponto e vírgula)
   obrigatórias: materia, topico

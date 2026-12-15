@@ -11,7 +11,7 @@ Uso
   python build.py --check     não escreve nada; falha se os arquivos gerados estiverem desatualizados
   python build.py --validate  só valida a skill (frontmatter, tamanho, arquivos citados)
 
-Só usa a biblioteca padrão do Python 3.8+. Nunca edite os arquivos gerados à mão.
+Só usa a biblioteca padrão do Python 3.11+. Nunca edite os arquivos gerados à mão.
 """
 import argparse
 import io

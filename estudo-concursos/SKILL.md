@@ -13,7 +13,7 @@ description: >
 compatibility: Formato aberto Agent Skills (SKILL.md), para assistentes que carregam skills. Nos que não carregam, cole o prompt único do repositório. Ideal com busca na web; Python 3 opcional. Sem essas ferramentas, usa o modo de contingência descrito na skill.
 metadata:
   author: Gabriel Henriques Sales
-  version: "1.3"
+  version: "1.3.1"
 ---
 
 # Estudo para Concursos — by Gabriel Henriques Sales

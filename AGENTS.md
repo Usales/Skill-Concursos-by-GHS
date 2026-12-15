@@ -19,7 +19,7 @@ O dono do projeto é o Gabriel. Decisões de produto, licença, quais assistente
 |---|---|
 | `estudo-concursos/SKILL.md` | Instruções principais (≤ 500 linhas; `description` ≤ 1024 caracteres) |
 | `estudo-concursos/references/*.md` | Detalhes lidos só quando o passo pede (sites, modelo de relatório, método, bancas, professores) |
-| `estudo-concursos/scripts/ranking.py` | Ranking de incidência e cruzamento com o edital (só biblioteca padrão, Python 3.8+) |
+| `estudo-concursos/scripts/ranking.py` | Ranking de incidência e cruzamento com o edital (só biblioteca padrão, Python 3.11+) |
 | `build.py` | Valida a skill e gera os arquivos distribuíveis |
 | `estudo-concursos.skill`, `estudo-concursos-prompt-*.md` | **GERADOS.** Nunca edite à mão |
 | `tests/` | `test_ranking.py` (inclui teste golden) e `test_build.py` |

@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.3.1
+- **CI:** matrix passa a usar Python 3.11 e 3.12 (`ubuntu-latest` / Ubuntu 26.04 não oferece mais 3.8 no `setup-python`). `fail-fast: false` para um job não cancelar o outro.
+
 ## 1.3
 - **Corrigido:** o `.skill` agora é gerado com `/` nos nomes dos arquivos (antes tinha `\`, o que quebrava a instalação fora do Windows).
 - **Corrigido:** `ranking.py` não quebra mais com tópico vazio ou só com símbolos (`norm()` devolvia lista).

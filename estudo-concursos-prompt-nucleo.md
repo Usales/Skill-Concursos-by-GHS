@@ -1,4 +1,4 @@
-# ESTUDO PARA CONCURSOS (by Gabriel Henriques Sales) — versão compacta v1.3 para colar no chat
+# ESTUDO PARA CONCURSOS (by Gabriel Henriques Sales) — versão compacta v1.3.1 para colar no chat
 
 **Como usar:** cole TODO este texto no início de uma conversa com o assistente (Muse, ChatGPT, Gemini, Claude etc.) e escreva em seguida, por exemplo: "Use as instruções acima. Quero estudar para o concurso da PRF" ou "Quero o ranking de Direito Constitucional na banca Cebraspe" ou "Monte um ciclo de estudos com minhas horas".
 
@@ -25,7 +25,7 @@ description: >
 compatibility: Formato aberto Agent Skills (SKILL.md), para assistentes que carregam skills. Nos que não carregam, cole o prompt único do repositório. Ideal com busca na web; Python 3 opcional. Sem essas ferramentas, usa o modo de contingência descrito na skill.
 metadata:
   author: Gabriel Henriques Sales
-  version: "1.3"
+  version: "1.3.1"
 ---
 
 # Estudo para Concursos — by Gabriel Henriques Sales
