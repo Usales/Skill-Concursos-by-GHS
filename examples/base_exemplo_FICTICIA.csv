@@ -1,0 +1,91 @@
+ano,banca,orgao,cargo,materia,topico,qtd,relevancia,tipo,confianca,fonte
+2019,BancaExemplo,OrgaoExemplo,CargoExemplo,Língua Portuguesa,Interpretação de texto,4,1.0,questao,0.9,dados fictícios
+2020,BancaExemplo,OrgaoExemplo,CargoExemplo,Língua Portuguesa,Interpretação de texto,4,1.0,questao,0.9,dados fictícios
+2021,BancaExemplo,OrgaoExemplo,CargoExemplo,Língua Portuguesa,Interpretação de texto,5,1.0,questao,0.9,dados fictícios
+2022,BancaExemplo,OrgaoExemplo,CargoExemplo,Língua Portuguesa,Interpretação de texto,4,1.0,questao,0.9,dados fictícios
+2023,BancaExemplo,OrgaoExemplo,CargoExemplo,Língua Portuguesa,Interpretação de texto,5,1.0,questao,0.9,dados fictícios
+2024,BancaExemplo,OrgaoExemplo,CargoExemplo,Língua Portuguesa,Interpretação de texto,4,1.0,questao,0.9,dados fictícios
+2025,BancaExemplo,OrgaoExemplo,CargoExemplo,Língua Portuguesa,Interpretação de texto,5,1.0,questao,0.9,dados fictícios
+2019,BancaExemplo,OrgaoExemplo,CargoExemplo,Língua Portuguesa,Crase,2,1.0,questao,0.9,dados fictícios
+2020,BancaExemplo,OrgaoExemplo,CargoExemplo,Língua Portuguesa,Crase,1,1.0,questao,0.9,dados fictícios
+2021,BancaExemplo,OrgaoExemplo,CargoExemplo,Língua Portuguesa,Crase,2,1.0,questao,0.9,dados fictícios
+2022,BancaExemplo,OrgaoExemplo,CargoExemplo,Língua Portuguesa,Crase,2,1.0,questao,0.9,dados fictícios
+2023,BancaExemplo,OrgaoExemplo,CargoExemplo,Língua Portuguesa,Crase,1,1.0,questao,0.9,dados fictícios
+2024,BancaExemplo,OrgaoExemplo,CargoExemplo,Língua Portuguesa,Crase,2,1.0,questao,0.9,dados fictícios
+2025,BancaExemplo,OrgaoExemplo,CargoExemplo,Língua Portuguesa,Crase,2,1.0,questao,0.9,dados fictícios
+2019,BancaExemplo,OrgaoExemplo,CargoExemplo,Língua Portuguesa,Concordância verbal,1,1.0,questao,0.9,dados fictícios
+2020,BancaExemplo,OrgaoExemplo,CargoExemplo,Língua Portuguesa,Concordância verbal,2,1.0,questao,0.9,dados fictícios
+2021,BancaExemplo,OrgaoExemplo,CargoExemplo,Língua Portuguesa,Concordância verbal,1,1.0,questao,0.9,dados fictícios
+2022,BancaExemplo,OrgaoExemplo,CargoExemplo,Língua Portuguesa,Concordância verbal,2,1.0,questao,0.9,dados fictícios
+2023,BancaExemplo,OrgaoExemplo,CargoExemplo,Língua Portuguesa,Concordância verbal,2,1.0,questao,0.9,dados fictícios
+2024,BancaExemplo,OrgaoExemplo,CargoExemplo,Língua Portuguesa,Concordância verbal,1,1.0,questao,0.9,dados fictícios
+2025,BancaExemplo,OrgaoExemplo,CargoExemplo,Língua Portuguesa,Concordância verbal,1,1.0,questao,0.9,dados fictícios
+2019,BancaExemplo,OrgaoExemplo,CargoExemplo,Língua Portuguesa,Regência,1,1.0,questao,0.9,dados fictícios
+2020,BancaExemplo,OrgaoExemplo,CargoExemplo,Língua Portuguesa,Regência,1,1.0,questao,0.9,dados fictícios
+2022,BancaExemplo,OrgaoExemplo,CargoExemplo,Língua Portuguesa,Regência,1,1.0,questao,0.9,dados fictícios
+2023,BancaExemplo,OrgaoExemplo,CargoExemplo,Língua Portuguesa,Regência,1,1.0,questao,0.9,dados fictícios
+2024,BancaExemplo,OrgaoExemplo,CargoExemplo,Língua Portuguesa,Regência,1,1.0,questao,0.9,dados fictícios
+2019,BancaExemplo,OrgaoExemplo,CargoExemplo,Língua Portuguesa,Pontuação,1,1.0,questao,0.9,dados fictícios
+2020,BancaExemplo,OrgaoExemplo,CargoExemplo,Língua Portuguesa,Pontuação,1,1.0,questao,0.9,dados fictícios
+2021,BancaExemplo,OrgaoExemplo,CargoExemplo,Língua Portuguesa,Pontuação,1,1.0,questao,0.9,dados fictícios
+2023,BancaExemplo,OrgaoExemplo,CargoExemplo,Língua Portuguesa,Pontuação,1,1.0,questao,0.9,dados fictícios
+2025,BancaExemplo,OrgaoExemplo,CargoExemplo,Língua Portuguesa,Pontuação,1,1.0,questao,0.9,dados fictícios
+2019,BancaExemplo,OrgaoExemplo,CargoExemplo,Direito Constitucional,Direitos fundamentais,3,1.0,questao,0.9,dados fictícios
+2020,BancaExemplo,OrgaoExemplo,CargoExemplo,Direito Constitucional,Direitos fundamentais,3,1.0,questao,0.9,dados fictícios
+2021,BancaExemplo,OrgaoExemplo,CargoExemplo,Direito Constitucional,Direitos fundamentais,4,1.0,questao,0.9,dados fictícios
+2022,BancaExemplo,OrgaoExemplo,CargoExemplo,Direito Constitucional,Direitos fundamentais,3,1.0,questao,0.9,dados fictícios
+2023,BancaExemplo,OrgaoExemplo,CargoExemplo,Direito Constitucional,Direitos fundamentais,4,1.0,questao,0.9,dados fictícios
+2024,BancaExemplo,OrgaoExemplo,CargoExemplo,Direito Constitucional,Direitos fundamentais,3,1.0,questao,0.9,dados fictícios
+2025,BancaExemplo,OrgaoExemplo,CargoExemplo,Direito Constitucional,Direitos fundamentais,4,1.0,questao,0.9,dados fictícios
+2019,BancaExemplo,OrgaoExemplo,CargoExemplo,Direito Constitucional,Organização do Estado,1,1.0,questao,0.9,dados fictícios
+2020,BancaExemplo,OrgaoExemplo,CargoExemplo,Direito Constitucional,Organização do Estado,2,1.0,questao,0.9,dados fictícios
+2021,BancaExemplo,OrgaoExemplo,CargoExemplo,Direito Constitucional,Organização do Estado,1,1.0,questao,0.9,dados fictícios
+2022,BancaExemplo,OrgaoExemplo,CargoExemplo,Direito Constitucional,Organização do Estado,1,1.0,questao,0.9,dados fictícios
+2023,BancaExemplo,OrgaoExemplo,CargoExemplo,Direito Constitucional,Organização do Estado,2,1.0,questao,0.9,dados fictícios
+2024,BancaExemplo,OrgaoExemplo,CargoExemplo,Direito Constitucional,Organização do Estado,1,1.0,questao,0.9,dados fictícios
+2025,BancaExemplo,OrgaoExemplo,CargoExemplo,Direito Constitucional,Organização do Estado,1,1.0,questao,0.9,dados fictícios
+2019,BancaExemplo,OrgaoExemplo,CargoExemplo,Direito Constitucional,Poder Executivo,1,1.0,questao,0.9,dados fictícios
+2021,BancaExemplo,OrgaoExemplo,CargoExemplo,Direito Constitucional,Poder Executivo,1,1.0,questao,0.9,dados fictícios
+2022,BancaExemplo,OrgaoExemplo,CargoExemplo,Direito Constitucional,Poder Executivo,1,1.0,questao,0.9,dados fictícios
+2024,BancaExemplo,OrgaoExemplo,CargoExemplo,Direito Constitucional,Poder Executivo,1,1.0,questao,0.9,dados fictícios
+2025,BancaExemplo,OrgaoExemplo,CargoExemplo,Direito Constitucional,Poder Executivo,1,1.0,questao,0.9,dados fictícios
+2019,BancaExemplo,OrgaoExemplo,CargoExemplo,Direito Constitucional,Controle de constitucionalidade,1,1.0,questao,0.9,dados fictícios
+2020,BancaExemplo,OrgaoExemplo,CargoExemplo,Direito Constitucional,Controle de constitucionalidade,1,1.0,questao,0.9,dados fictícios
+2021,BancaExemplo,OrgaoExemplo,CargoExemplo,Direito Constitucional,Controle de constitucionalidade,1,1.0,questao,0.9,dados fictícios
+2022,BancaExemplo,OrgaoExemplo,CargoExemplo,Direito Constitucional,Controle de constitucionalidade,1,1.0,questao,0.9,dados fictícios
+2024,BancaExemplo,OrgaoExemplo,CargoExemplo,Direito Constitucional,Controle de constitucionalidade,1,1.0,questao,0.9,dados fictícios
+2025,BancaExemplo,OrgaoExemplo,CargoExemplo,Direito Constitucional,Controle de constitucionalidade,1,1.0,questao,0.9,dados fictícios
+2019,BancaExemplo,OrgaoExemplo,CargoExemplo,Informática,Segurança da informação,2,1.0,questao,0.9,dados fictícios
+2020,BancaExemplo,OrgaoExemplo,CargoExemplo,Informática,Segurança da informação,2,1.0,questao,0.9,dados fictícios
+2021,BancaExemplo,OrgaoExemplo,CargoExemplo,Informática,Segurança da informação,3,1.0,questao,0.9,dados fictícios
+2022,BancaExemplo,OrgaoExemplo,CargoExemplo,Informática,Segurança da informação,2,1.0,questao,0.9,dados fictícios
+2023,BancaExemplo,OrgaoExemplo,CargoExemplo,Informática,Segurança da informação,3,1.0,questao,0.9,dados fictícios
+2024,BancaExemplo,OrgaoExemplo,CargoExemplo,Informática,Segurança da informação,3,1.0,questao,0.9,dados fictícios
+2025,BancaExemplo,OrgaoExemplo,CargoExemplo,Informática,Segurança da informação,3,1.0,questao,0.9,dados fictícios
+2019,BancaExemplo,OrgaoExemplo,CargoExemplo,Informática,Excel/planilhas,1,1.0,questao,0.9,dados fictícios
+2020,BancaExemplo,OrgaoExemplo,CargoExemplo,Informática,Excel/planilhas,1,1.0,questao,0.9,dados fictícios
+2021,BancaExemplo,OrgaoExemplo,CargoExemplo,Informática,Excel/planilhas,1,1.0,questao,0.9,dados fictícios
+2022,BancaExemplo,OrgaoExemplo,CargoExemplo,Informática,Excel/planilhas,1,1.0,questao,0.9,dados fictícios
+2023,BancaExemplo,OrgaoExemplo,CargoExemplo,Informática,Excel/planilhas,1,1.0,questao,0.9,dados fictícios
+2025,BancaExemplo,OrgaoExemplo,CargoExemplo,Informática,Excel/planilhas,1,1.0,questao,0.9,dados fictícios
+2019,BancaExemplo,OrgaoExemplo,CargoExemplo,Informática,Redes e internet,1,1.0,questao,0.9,dados fictícios
+2020,BancaExemplo,OrgaoExemplo,CargoExemplo,Informática,Redes e internet,1,1.0,questao,0.9,dados fictícios
+2021,BancaExemplo,OrgaoExemplo,CargoExemplo,Informática,Redes e internet,1,1.0,questao,0.9,dados fictícios
+2022,BancaExemplo,OrgaoExemplo,CargoExemplo,Informática,Redes e internet,1,1.0,questao,0.5,dados fictícios
+2023,BancaExemplo,OrgaoExemplo,CargoExemplo,Informática,Redes e internet,1,1.0,questao,0.9,dados fictícios
+2024,BancaExemplo,OrgaoExemplo,CargoExemplo,Informática,Redes e internet,1,1.0,questao,0.9,dados fictícios
+2025,BancaExemplo,OrgaoExemplo,CargoExemplo,Informática,Redes e internet,1,1.0,questao,0.9,dados fictícios
+2022,BancaExemplo,OrgaoExemplo,CargoExemplo,Informática,Computação em nuvem,1,1.0,questao,0.9,dados fictícios
+2023,BancaExemplo,OrgaoExemplo,CargoExemplo,Informática,Computação em nuvem,1,1.0,questao,0.9,dados fictícios
+2024,BancaExemplo,OrgaoExemplo,CargoExemplo,Informática,Computação em nuvem,2,1.0,questao,0.9,dados fictícios
+2025,BancaExemplo,OrgaoExemplo,CargoExemplo,Informática,Computação em nuvem,2,1.0,questao,0.9,dados fictícios
+2019,BancaExemplo,OrgaoExemplo,CargoExemplo,Raciocínio Lógico,Proposições lógicas,1,1.0,questao,0.9,dados fictícios
+2020,BancaExemplo,OrgaoExemplo,CargoExemplo,Raciocínio Lógico,Proposições lógicas,2,1.0,questao,0.9,dados fictícios
+2021,BancaExemplo,OrgaoExemplo,CargoExemplo,Raciocínio Lógico,Proposições lógicas,1,1.0,questao,0.9,dados fictícios
+2022,BancaExemplo,OrgaoExemplo,CargoExemplo,Raciocínio Lógico,Proposições lógicas,1,1.0,questao,0.9,dados fictícios
+2023,BancaExemplo,OrgaoExemplo,CargoExemplo,Raciocínio Lógico,Proposições lógicas,2,1.0,questao,0.9,dados fictícios
+2024,BancaExemplo,OrgaoExemplo,CargoExemplo,Raciocínio Lógico,Proposições lógicas,1,1.0,questao,0.9,dados fictícios
+2025,BancaExemplo,OrgaoExemplo,CargoExemplo,Raciocínio Lógico,Proposições lógicas,1,1.0,questao,0.9,dados fictícios
+2020,BancaExemplo,OrgaoExemplo,CargoExemplo,Raciocínio Lógico,Probabilidade,1,1.0,questao,0.9,dados fictícios
+2023,BancaExemplo,OrgaoExemplo,CargoExemplo,Raciocínio Lógico,Probabilidade,1,1.0,questao,0.9,dados fictícios
+2025,BancaExemplo,OrgaoExemplo,CargoExemplo,Raciocínio Lógico,Probabilidade,1,1.0,questao,0.9,dados fictícios

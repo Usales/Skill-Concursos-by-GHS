@@ -10,11 +10,7 @@ description: >
   provas anteriores, incidência, cronograma/ciclo de estudos, professores de concurso, ou citar
   concurso específico (PRF, PF, INSS, TRF, tribunais, bancos, prefeituras etc.) ou matéria de
   concurso (ex.: Português para concursos), mesmo sem pedir a "skill" explicitamente.
-compatibility: >
-  Nativa onde o runtime carrega pastas Agent Skills / SKILL.md (Claude com Skills,
-  Cursor, Claude Code, Codex CLI, Gemini CLI e similares). Em Muse, ChatGPT, Gemini
-  web e chats sem skills: cole o prompt-núcleo (ou o completo) — não há instalação
-  de .skill. Ideal com busca na web; Python 3 opcional. Sem isso, use o modo de contingência.
+compatibility: Formato aberto Agent Skills (SKILL.md), para assistentes que carregam skills. Nos que não carregam, cole o prompt único do repositório. Ideal com busca na web; Python 3 opcional. Sem essas ferramentas, usa o modo de contingência descrito na skill.
 metadata:
   author: Gabriel Henriques Sales
   version: "1.3"
@@ -70,9 +66,10 @@ Entregue ao usuário a lista de links encontrados (prova + gabarito) para ele co
 
 Para cada questão (ou cada item, no Cebraspe certo/errado) registre uma linha em CSV:
 
-`ano,banca,orgao,cargo,materia,topico,relevancia,fonte`
+`ano,banca,orgao,cargo,materia,topico,qtd,relevancia,tipo,confianca,fonte`
 
 - `materia`/`topico` com nomes padronizados (use o vocabulário do edital: ex. "Português" / "Crase", "Concordância verbal").
+- `qtd`: quantas questões a linha representa (padrão 1). `tipo`: `item` (certo/errado) ou `questao` (múltipla escolha); não misture os dois sem avisar. `confianca` (0 a 1): o quanto você tem certeza da classificação em matéria/tópico; use menos de 0,7 quando houver dúvida.
 - `relevancia`: 1.0 para mesmo concurso+cargo+banca; 0.6–0.8 para cargo semelhante da mesma banca; 0.4–0.5 para outra banca. Declare esses pesos ao usuário.
 - Quando só houver a estatística pronta de um site (sem questões individuais), registre como linha agregada com a coluna `qtd` e marque a fonte.
 - Salve em `base_questoes.csv` (caminho do ambiente: workspace do usuário ou `/home/claude/` se for o caso).
@@ -94,21 +91,24 @@ O script calcula, com peso por recência (provas recentes valem mais) e por `rel
 - % acumulada (curva de Pareto: quantos tópicos cobrem 80% da prova);
 - contagem bruta ao lado da ponderada, para o usuário auditar.
 
+O script também imprime **avisos** (amostra pequena por matéria, mistura de `item` e `questao`, linhas de baixa confiança, linhas ignoradas). Repasse esses avisos ao usuário; não os esconda. Com `--json-out` ele grava o resultado em JSON.
+
 Apresente: (1) ranking de matérias, (2) top tópicos por matéria, (3) quantos tópicos explicam ~80% das questões.
 
 ## Passo 4 — Analisar o edital novo (se enviado)
 
-Se o usuário enviar o edital (PDF/texto), extraia o conteúdo programático (CSV `materia,topico` e, se souber, `peso`, `eliminatoria` 0/1). Monte também `dominio.csv` (`materia,topico,dominio` 0–1) a partir do nível declarado pelo usuário (fraco≈0.2, médio≈0.5, forte≈0.8) e cruze:
+Se o usuário enviar o edital (PDF/texto), extraia o conteúdo programático por matéria/tópico (CSV `materia,topico`; colunas opcionais: `peso`, `eliminatoria` (sim/não) e `dominio` de 0 a 1) e cruze:
 
 ```bash
-python scripts/ranking.py base_questoes.csv --edital edital.csv --dominio dominio.csv --prioridade-out prioridade.csv --ano-ref 2026
+python scripts/ranking.py base_questoes.csv --edital edital.csv --ano-ref 2026
+# se houver o edital anterior (marca "Novo no edital" e lista o que saiu):
+python scripts/ranking.py base_questoes.csv --edital edital.csv --edital-anterior edital_antigo.csv
 ```
 
-Sem `--dominio`, o script assume domínio 0,5. A coluna `prioridade` evita conta “de cabeça”.
+O script rotula cada tópico: **Núcleo** (dentro dos primeiros 80% da incidência), **Cobrado**, **Raro (1 questão)** ou **Lacuna (sem histórico)**; com `--edital-anterior` também marca **Novo no edital** e lista os que **saíram**. O casamento de tópicos é aproximado: mostre ao usuário o "tópico histórico casado" e corrija os duvidosos.
 
-Classifique cada tópico do edital (o script já rotula Núcleo / Cobrado / Lacuna):
-- **Núcleo**: está no edital **e** no Pareto ~80% da incidência histórica (não use “1,5× a média”).
-- **Cobrado (fora do núcleo)**: aparece no histórico, mas fora do Pareto.
+Classifique cada tópico do edital:
+- **Núcleo**: caiu muito no histórico e está no edital → prioridade máxima.
 - **Lacuna de histórico**: está no edital, mas nunca/raramente caiu → risco de surpresa; estudar o básico e treinar com questões de outras bancas/cargos.
 - **Novo no edital**: não existia no edital anterior (compare editais, se houver) → provável aposta da banca; destacar.
 - **Saiu do edital**: caía antes e não está mais → rebaixar prioridade.
@@ -150,14 +150,14 @@ Busque concursos recentes **da mesma banca** para cargos/carreiras afins (ex.: P
 
 Siga `references/metodo-estudo.md`. Com horas líquidas e data da prova, monte:
 
-1. **Ordem de prioridade** dos tópicos: use a saída de `--prioridade-out` (`incidência × peso × (1 − domínio) × fator_eliminatória`). Não calcule de cabeça se o Python estiver disponível.
-2. **Ciclo de estudos** (padrão; lógica Meirelles — ver `metodo-estudo.md`): fila de blocos 45–90 min, 12–24h por volta, 4–6 matérias no início; intercalar lei/decoreba com raciocínio; anotar ponto de parada. Alternativa: cronograma por dia se a agenda for fixa — declare a escolha.
+1. **Ordem de prioridade** dos tópicos: `incidência × peso no edital × (1 − domínio) × fator_eliminatória`. O `ranking.py` calcula isso (coluna Prioridade, 0–100) quando o edital traz `peso`, `eliminatoria` e `dominio`. Pergunte ao usuário o domínio de cada matéria ou tópico; sem isso o script assume 0 ("não sei") e avisa.
+2. **Ciclo de estudos** (padrão; Meirelles): fila de blocos 45–90 min, 12–24h por volta, 4–6 matérias no início; intercalar lei/decoreba com raciocínio; anotar ponto de parada. Alternativa: cronograma por dia se a agenda for fixa — declare a escolha.
 3. **Dentro do bloco**: teoria ativa → questões da banca → caderno de erros. Proporção migra de ~50/50 no início para **~30–40% teoria / 60–70% questões** no meio-fim.
-4. **Revisão**: preferir **revisão via questões** (ao estudar tópico N, questões de N−1; prática associada a Diogo Moreira); complementar com espaçamento 1d / 7d / 21–30d. Revisão fica **fora** da fila do ciclo (ou como blocos REV explícitos).
+4. **Revisão**: preferir **revisão via questões** (ao estudar tópico N, questões de N−1 — Diogo Moreira); complementar com espaçamento 1d / 7d / 21–30d quando fizer sentido. Revisão fica **fora** da fila do ciclo (ou como blocos REV explícitos).
 5. **Metas**: 20–30 questões do núcleo por tópico antes de avançar (ajuste à dificuldade); simulados no formato da banca a cada X semanas.
 6. **Caderno de erros**: `data | matéria | tópico | banca/ano | motivo (teoria/atenção/pegadinha/cálculo) | regra em 1 frase | revisar_em`.
 7. **Método por tipo de matéria** (Direito, Português, Exatas, TI): ver seção 5 de `metodo-estudo.md`.
-8. **Professores / material** (opcional): se o usuário não tiver cursinho ou pedir indicação, use `references/professores-e-fontes.md` (lista curta + busca atualizada; testar didática; não trocar material estável sem motivo).
+8. **Professores / material** (opcional): se o usuário não tiver cursinho ou pedir indicação, use `references/professores-e-fontes.md` (2–3 nomes, testar didática; não trocar material estável sem motivo).
 9. **Retas finais** (últimas ~2 semanas): pouco conteúdo novo; simulados + erros + resumos.
 
 Ofereça entregar em planilha `.xlsx` (ranking + edital + ciclo/cronograma) ou documento, conforme o usuário preferir.

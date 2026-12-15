@@ -1,4 +1,7 @@
-examples/*-out.csv
 __pycache__/
 *.pyc
 .DS_Store
+Thumbs.db
+.venv/
+.idea/
+.vscode/

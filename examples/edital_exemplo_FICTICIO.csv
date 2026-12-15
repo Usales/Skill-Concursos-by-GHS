@@ -1,0 +1,12 @@
+materia,topico,peso,eliminatoria,dominio
+Língua Portuguesa,Uso da crase,2,sim,0.3
+Língua Portuguesa,Interpretação e compreensão de textos,2,sim,0.6
+Língua Portuguesa,Concordância verbal e nominal,2,sim,0.4
+Língua Portuguesa,Colocação pronominal,2,sim,0.2
+Direito Constitucional,Direitos e garantias fundamentais,3,não,0.5
+Direito Constitucional,Poder Executivo,3,não,0.7
+Direito Constitucional,Controle de constitucionalidade,3,não,0.1
+Informática,Segurança da informação,1,não,0.8
+Informática,Computação em nuvem,1,não,0.0
+Raciocínio Lógico,Proposições lógicas e conectivos,1,não,0.0
+Raciocínio Lógico,Probabilidade,1,não,0.0

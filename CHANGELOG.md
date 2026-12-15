@@ -1,22 +1,14 @@
 # Changelog
 
-## 1.3 — 2026-03-13
+## 1.3
+- **Corrigido:** o `.skill` agora é gerado com `/` nos nomes dos arquivos (antes tinha `\`, o que quebrava a instalação fora do Windows).
+- **Corrigido:** `ranking.py` não quebra mais com tópico vazio ou só com símbolos (`norm()` devolvia lista).
+- **Corrigido:** o rótulo "Núcleo" agora usa a curva dos 80% (antes, em bases pequenas, nenhum tópico chegava a ser Núcleo).
+- **Novo no `ranking.py`:** coluna de **Prioridade** (incidência × peso × (1 − domínio) × fator eliminatória), `--edital-anterior` ("Novo no edital" e "Saíram do edital"), avisos de amostra pequena, mistura item/questão e baixa confiança, `--json-out`, agrupamento de nomes com acento/caixa diferentes, casamento de tópicos mais cuidadoso entre matérias.
+- **Novo:** `build.py` gera o `.skill` e os prompts a partir da pasta-fonte (builds reproduzíveis; `--check` para CI).
+- **Novo:** `estudo-concursos-prompt-nucleo.md` (versão compacta, ~22 KB).
+- **Novo:** testes automatizados, exemplos fictícios com relatório de referência, CI, `AGENTS.md` e `docs/` (BACKLOG e EVALS).
+- `SKILL.md`: colunas `qtd`, `tipo` e `confianca` na base; colunas `peso`, `eliminatoria` e `dominio` no edital; `compatibility` não promete mais suporte a assistentes não verificados.
 
-- Corrige empacotamento do `.skill`: zip com separador `/` (POSIX), via `build.py` / `zipfile`.
-- `ranking.py`: `norm()` não quebra com tópico vazio; linhas sem matéria/tópico são ignoradas.
-- `ranking.py`: rótulo **Núcleo** = Pareto ~80% (não mais 1,5× a média).
-- `ranking.py`: `--dominio`, `--prioridade-out`, colunas opcionais `peso`/`eliminatoria` no edital; `--self-check`.
-- `build.py` gera `.skill`, `prompt-nucleo` e `prompt-unico` (completo).
-- Compatibilidade alinhada: skills nativas vs. colar prompt (Muse/ChatGPT/Gemini web).
-- Lista de professores enxuta + data de verificação; 75% horas líquidas como regra de bolso.
-- Exemplos em `examples/`, `LICENSE` (MIT), este CHANGELOG.
-
-## 1.2 — 2026-03-13
-
-- Referências: método (Meirelles/Diogo Moreira), estilos de bancas, professores.
-- Modo C (só método/professor); Passo 7 com ciclo e revisão via questões.
-- Prompt único expandido com anexos.
-
-## 1.1 — (publicação inicial no GitHub)
-
-- Fluxo de provas → ranking → edital → plano; `ranking.py` e sites de provas.
+## 1.2
+- Ciclo de estudos, revisão via questões, perfis de bancas, professores e fontes, Modo C.

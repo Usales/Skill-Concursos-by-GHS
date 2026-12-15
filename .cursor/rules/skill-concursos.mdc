@@ -1,0 +1,16 @@
+---
+description: Regras do projeto Estudo para Concursos (skill). Vale para qualquer alteração no repositório.
+alwaysApply: true
+---
+
+Leia `AGENTS.md` na raiz antes de alterar qualquer arquivo. Resumo do essencial:
+
+- A fonte da verdade é a pasta `estudo-concursos/`. Os arquivos `estudo-concursos.skill` e `estudo-concursos-prompt-*.md` são GERADOS por `python build.py`; nunca os edite à mão.
+- Depois de qualquer mudança: `python build.py && python -m unittest discover -s tests`. Faça commit dos gerados junto.
+- Nunca invente dados nem atribua número ou método a uma pessoa sem link e data de verificação. Dados de exemplo são sempre fictícios e assim nomeados.
+- Não copie provas ou material pago; não adicione raspagem de sites com login ou pagamento.
+- `SKILL.md`: no máximo 500 linhas e `description` com no máximo 1024 caracteres; detalhes novos vão para `references/`.
+- Todo comportamento novo do `ranking.py` e todo bug corrigido ganham teste.
+- Mudança visível ao usuário: atualize `CHANGELOG.md` e `metadata.version`.
+- Não prometa compatibilidade com assistentes que ninguém testou.
+- Tarefas e critérios de aceite estão em `docs/BACKLOG.md`.
